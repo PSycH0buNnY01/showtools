@@ -1,0 +1,13 @@
+{
+  "name": "Friday show — example",
+  "bpm": 128,
+  "fps": 30,
+  "beats_per_bar": 4,
+  "sections": [
+    { "name": "Intro",    "bars": 8,  "mood": "calm" },
+    { "name": "Build-up", "bars": 8,  "mood": "warm" },
+    { "name": "Drop",     "bars": 16, "mood": "energetic" },
+    { "name": "Break",    "bars": 8,  "mood": "cool" },
+    { "name": "Finale",   "bars": 8,  "mood": "festive" }
+  ]
+}

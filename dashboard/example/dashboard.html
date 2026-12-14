@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-thema="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show-ops — Hall A — Friday show</title>
+<meta name="generator" content="showtools dashboard/render.py">
+<style>
+:root{
+  color-scheme:light dark;
+  --kleur-papier:#f4efe6;--kleur-papier-diep:#eae2d3;--kleur-inkt:#1c1a17;
+  --kleur-inkt-zacht:#4a453d;--kleur-lijn:#ccc2ad;--kleur-accent:#c8501e;
+  --kleur-accent-diep:#9a3a12;--kleur-vlek:#2e6c5b;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-tekst:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Menlo,monospace;
+  --stap--1:clamp(0.80rem,0.77rem + 0.15vw,0.89rem);
+  --stap-0:clamp(1.00rem,0.95rem + 0.25vw,1.13rem);
+  --stap-1:clamp(1.25rem,1.16rem + 0.45vw,1.55rem);
+  --stap-2:clamp(1.56rem,1.41rem + 0.75vw,2.11rem);
+  --stap-3:clamp(1.95rem,1.70rem + 1.25vw,2.89rem);
+  --stap-4:clamp(2.44rem,2.02rem + 2.10vw,3.95rem);
+  --stap-5:clamp(3.05rem,2.35rem + 3.50vw,5.40rem);
+  --ruimte-3xs:.25rem;--ruimte-2xs:.5rem;--ruimte-xs:.75rem;--ruimte-s:1rem;
+  --ruimte-m:1.5rem;--ruimte-l:2.5rem;--ruimte-xl:4rem;--ruimte-2xl:6.5rem;
+  --radius:2px;--lijn-dun:1px solid var(--kleur-lijn);--lijn-dik:2px solid var(--kleur-inkt);
+  --breedte-max:74rem;--duur:220ms;--soepel:cubic-bezier(0.22,1,0.36,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --kleur-papier:#16140f;--kleur-papier-diep:#1f1c15;--kleur-inkt:#ece5d6;
+  --kleur-inkt-zacht:#b3a992;--kleur-lijn:#3a352b;--kleur-accent:#e8703f;
+  --kleur-accent-diep:#f08a5c;--kleur-vlek:#5aa891;}}
+:root[data-thema="donker"]{--kleur-papier:#16140f;--kleur-papier-diep:#1f1c15;
+  --kleur-inkt:#ece5d6;--kleur-inkt-zacht:#b3a992;--kleur-lijn:#3a352b;
+  --kleur-accent:#e8703f;--kleur-accent-diep:#f08a5c;--kleur-vlek:#5aa891;}
+:root[data-thema="licht"]{--kleur-papier:#f4efe6;--kleur-papier-diep:#eae2d3;
+  --kleur-inkt:#1c1a17;--kleur-inkt-zacht:#4a453d;--kleur-lijn:#ccc2ad;
+  --kleur-accent:#c8501e;--kleur-accent-diep:#9a3a12;--kleur-vlek:#2e6c5b;}
+*,*::before,*::after{box-sizing:border-box;}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;}}
+body{margin:0;background:var(--kleur-papier);color:var(--kleur-inkt);
+  font-family:var(--font-tekst);font-size:var(--stap-0);line-height:1.6;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;
+  letter-spacing:-0.01em;margin:0;}
+.omhulsel{width:min(100% - 2*var(--ruimte-m),var(--breedte-max));margin-inline:auto;}
+.label{font-family:var(--font-mono);font-size:var(--stap--1);letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--kleur-inkt-zacht);}
+:focus-visible{outline:2px solid var(--kleur-accent);outline-offset:3px;}
+
+.kop{border-bottom:var(--lijn-dun);position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--kleur-papier) 88%,transparent);backdrop-filter:blur(8px);}
+.kop__rij{display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--ruimte-m);padding-block:var(--ruimte-s);flex-wrap:wrap;}
+.merk{font-family:var(--font-display);font-size:var(--stap-1);font-weight:600;letter-spacing:-0.02em;}
+.merk span{color:var(--kleur-accent);}
+.thema-knop{font-family:var(--font-mono);font-size:var(--stap--1);letter-spacing:0.04em;
+  text-transform:uppercase;background:transparent;color:inherit;cursor:pointer;
+  border:var(--lijn-dun);border-radius:var(--radius);
+  padding:var(--ruimte-3xs) var(--ruimte-2xs);
+  transition:border-color var(--duur) var(--soepel),color var(--duur) var(--soepel);}
+.thema-knop:hover{border-color:var(--kleur-accent);color:var(--kleur-accent);}
+
+.hero{padding-block:clamp(var(--ruimte-l),6vw,var(--ruimte-xl));position:relative;overflow:hidden;}
+.hero__index{font-family:var(--font-mono);font-size:var(--stap--1);color:var(--kleur-inkt-zacht);
+  border-top:var(--lijn-dik);padding-top:var(--ruimte-2xs);display:flex;
+  justify-content:space-between;margin-bottom:var(--ruimte-m);gap:var(--ruimte-s);}
+.hero__titel{font-size:var(--stap-5);max-width:18ch;}
+.hero__titel em{font-style:italic;color:var(--kleur-accent);}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--kleur-lijn) 1px,transparent 1px);
+  background-size:100% 3.25rem;opacity:.35;
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 60%,transparent);}
+
+.kerncijfers{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+  border:var(--lijn-dun);margin-top:var(--ruimte-l);}
+.kerncijfer{padding:var(--ruimte-m);border-right:var(--lijn-dun);}
+.kerncijfer:last-child{border-right:0;}
+.kerncijfer__waarde{font-family:var(--font-display);font-size:var(--stap-3);line-height:1;}
+.kerncijfer__waarde span{color:var(--kleur-accent);}
+.kerncijfer__label{font-family:var(--font-mono);font-size:var(--stap--1);letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--kleur-inkt-zacht);margin-top:var(--ruimte-2xs);}
+
+.universe{padding-block:var(--ruimte-xl);border-top:var(--lijn-dun);}
+.universe__kop{display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--ruimte-m);flex-wrap:wrap;margin-bottom:var(--ruimte-m);}
+.universe__titel{font-size:var(--stap-4);}
+.universe__titel span{color:var(--kleur-accent);}
+.universe__meta{font-family:var(--font-mono);font-size:var(--stap--1);color:var(--kleur-inkt-zacht);
+  text-align:right;}
+
+.balk{display:flex;width:100%;height:2.5rem;border:var(--lijn-dik);border-radius:var(--radius);
+  overflow:hidden;background:var(--kleur-papier-diep);}
+.balk__seg{height:100%;min-width:2px;}
+.balk__seg--fixture{border-right:1px solid color-mix(in srgb,var(--kleur-papier) 40%,transparent);}
+.balk__seg--gat{background:repeating-linear-gradient(45deg,transparent,transparent 5px,
+  color-mix(in srgb,var(--kleur-lijn) 60%,transparent) 5px,
+  color-mix(in srgb,var(--kleur-lijn) 60%,transparent) 6px);}
+.balk__schaal{display:flex;justify-content:space-between;font-family:var(--font-mono);
+  font-size:var(--stap--1);color:var(--kleur-inkt-zacht);margin-top:var(--ruimte-3xs);}
+.bezetting{font-family:var(--font-mono);font-size:var(--stap--1);color:var(--kleur-inkt-zacht);
+  margin-top:var(--ruimte-2xs);}
+.bezetting b{color:var(--kleur-inkt);}
+
+.tabelwrap{overflow-x:auto;margin-top:var(--ruimte-m);}
+table{width:100%;border-collapse:collapse;font-size:var(--stap-0);}
+thead th{font-family:var(--font-mono);font-size:var(--stap--1);letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--kleur-inkt-zacht);text-align:left;
+  padding:var(--ruimte-2xs) var(--ruimte-s);border-bottom:var(--lijn-dik);white-space:nowrap;}
+tbody td{padding:var(--ruimte-2xs) var(--ruimte-s);border-bottom:var(--lijn-dun);vertical-align:top;}
+tbody tr:hover{background:var(--kleur-papier-diep);}
+.adres{font-family:var(--font-mono);white-space:nowrap;}
+.puntje{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;
+  margin-right:var(--ruimte-2xs);vertical-align:middle;}
+.mono{font-family:var(--font-mono);font-size:var(--stap--1);color:var(--kleur-inkt-zacht);}
+.getal{text-align:right;font-family:var(--font-mono);}
+
+.waarschuwing{border:2px solid var(--kleur-accent);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--kleur-accent) 12%,var(--kleur-papier));
+  padding:var(--ruimte-s) var(--ruimte-m);margin-top:var(--ruimte-m);
+  font-family:var(--font-mono);font-size:var(--stap--1);}
+.waarschuwing b{color:var(--kleur-accent-diep);}
+
+.leeg{color:var(--kleur-inkt-zacht);font-style:italic;padding-block:var(--ruimte-l);}
+.voet{border-top:var(--lijn-dik);padding-block:var(--ruimte-l);margin-top:var(--ruimte-xl);
+  color:var(--kleur-inkt-zacht);font-size:var(--stap--1);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--ruimte-s);}
+.voet a{color:var(--kleur-accent);}
+</style>
+</head>
+<body>
+<header class="kop">
+  <div class="omhulsel kop__rij">
+    <div class="merk">show<span>ops</span> · patch dashboard</div>
+    <button class="thema-knop" id="thema" type="button" aria-label="Switch theme">● dark</button>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section class="hero">
+    <div class="omhulsel">
+      <div class="hero__index"><span>PATCH PLAN</span><span>GENERATED 2026-12-13 22:00</span></div>
+      <h1 class="hero__titel">Hall A — Friday show</h1>
+      <div class="kerncijfers"><div class="kerncijfer"><div class="kerncijfer__waarde">2</div><div class="kerncijfer__label">Universes</div></div><div class="kerncijfer"><div class="kerncijfer__waarde">19</div><div class="kerncijfer__label">Fixtures</div></div><div class="kerncijfer"><div class="kerncijfer__waarde">172</div><div class="kerncijfer__label">Channels used</div></div><div class="kerncijfer"><div class="kerncijfer__waarde">16.8<span>%</span></div><div class="kerncijfer__label">Average load</div></div></div>
+      
+    </div>
+  </section>
+
+  <div class="omhulsel">
+    <section class="universe" id="universe-1"><div class="universe__kop"><h2 class="universe__titel">Universe <span>1</span></h2><div class="universe__meta">12 fixtures<br>128 / 512 channels · 25%</div></div><div class="balk" role="img" aria-label="Channel usage universe 1: 128 of 512 channels used"><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:var(--kleur-accent)" title="LEDpar stage 1 — samples/generic-ledpar [8-channel] · address 1–8 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:var(--kleur-vlek)" title="LEDpar stage 2 — samples/generic-ledpar [8-channel] · address 9–16 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:var(--kleur-accent-diep)" title="LEDpar stage 3 — samples/generic-ledpar [8-channel] · address 17–24 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))" title="LEDpar stage 4 — samples/generic-ledpar [8-channel] · address 25–32 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))" title="LEDpar stage 5 — samples/generic-ledpar [8-channel] · address 33–40 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))" title="LEDpar stage 6 — samples/generic-ledpar [8-channel] · address 41–48 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:var(--kleur-accent)" title="LEDpar stage 7 — samples/generic-ledpar [8-channel] · address 49–56 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.5625%;background:var(--kleur-vlek)" title="LEDpar stage 8 — samples/generic-ledpar [8-channel] · address 57–64 (8 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 3.1250%;background:var(--kleur-accent-diep)" title="Moving head 1 — samples/generic-spot [16-channel] · address 65–80 (16 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 3.1250%;background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))" title="Moving head 2 — samples/generic-spot [16-channel] · address 81–96 (16 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 3.1250%;background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))" title="Moving head 3 — samples/generic-spot [16-channel] · address 97–112 (16 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 3.1250%;background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))" title="Moving head 4 — samples/generic-spot [16-channel] · address 113–128 (16 ch.)"></div><div class="balk__seg balk__seg--gat" style="flex:0 0 75.0000%" title="free — address 129–512 (384 ch.)"></div></div><div class="balk__schaal"><span>1</span><span>128</span><span>256</span><span>384</span><span>512</span></div><p class="bezetting">Usage: <b>128/512</b> channels (25%) — 384 free</p><div class="tabelwrap"><table><thead><tr><th>Address</th><th>Fixture / label</th><th>Source</th><th>Mode</th><th>Footprint</th></tr></thead><tbody><tr><td class="adres">1–8</td><td><span class="puntje" style="background:var(--kleur-accent)"></span>LEDpar stage 1</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">9–16</td><td><span class="puntje" style="background:var(--kleur-vlek)"></span>LEDpar stage 2</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">17–24</td><td><span class="puntje" style="background:var(--kleur-accent-diep)"></span>LEDpar stage 3</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">25–32</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))"></span>LEDpar stage 4</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">33–40</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))"></span>LEDpar stage 5</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">41–48</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))"></span>LEDpar stage 6</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">49–56</td><td><span class="puntje" style="background:var(--kleur-accent)"></span>LEDpar stage 7</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">57–64</td><td><span class="puntje" style="background:var(--kleur-vlek)"></span>LEDpar stage 8</td><td class="mono">samples/generic-ledpar</td><td>8-channel</td><td class="getal">8</td></tr><tr><td class="adres">65–80</td><td><span class="puntje" style="background:var(--kleur-accent-diep)"></span>Moving head 1</td><td class="mono">samples/generic-spot</td><td>16-channel</td><td class="getal">16</td></tr><tr><td class="adres">81–96</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))"></span>Moving head 2</td><td class="mono">samples/generic-spot</td><td>16-channel</td><td class="getal">16</td></tr><tr><td class="adres">97–112</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))"></span>Moving head 3</td><td class="mono">samples/generic-spot</td><td>16-channel</td><td class="getal">16</td></tr><tr><td class="adres">113–128</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))"></span>Moving head 4</td><td class="mono">samples/generic-spot</td><td>16-channel</td><td class="getal">16</td></tr></tbody></table></div></section><section class="universe" id="universe-2"><div class="universe__kop"><h2 class="universe__titel">Universe <span>2</span></h2><div class="universe__meta">7 fixtures<br>44 / 512 channels · 8.6%</div></div><div class="balk" role="img" aria-label="Channel usage universe 2: 44 of 512 channels used"><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.9531%;background:var(--kleur-accent)" title="Wash side 1 — samples/generic-wash-rgbw [Basic] · address 1–10 (10 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.9531%;background:var(--kleur-vlek)" title="Wash side 2 — samples/generic-wash-rgbw [Basic] · address 11–20 (10 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.9531%;background:var(--kleur-accent-diep)" title="Wash side 3 — samples/generic-wash-rgbw [Basic] · address 21–30 (10 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 1.9531%;background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))" title="Wash side 4 — samples/generic-wash-rgbw [Basic] · address 31–40 (10 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 0.1953%;background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))" title="Strobe 1 — samples/generic-strobe [1-channel] · address 41–41 (1 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 0.1953%;background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))" title="Strobe 2 — samples/generic-strobe [1-channel] · address 42–42 (1 ch.)"></div><div class="balk__seg balk__seg--fixture" style="flex:0 0 0.3906%;background:var(--kleur-accent)" title="Hazer 1 — samples/generic-hazer [2-channel] · address 43–44 (2 ch.)"></div><div class="balk__seg balk__seg--gat" style="flex:0 0 91.4062%" title="free — address 45–512 (468 ch.)"></div></div><div class="balk__schaal"><span>1</span><span>128</span><span>256</span><span>384</span><span>512</span></div><p class="bezetting">Usage: <b>44/512</b> channels (8.6%) — 468 free</p><div class="tabelwrap"><table><thead><tr><th>Address</th><th>Fixture / label</th><th>Source</th><th>Mode</th><th>Footprint</th></tr></thead><tbody><tr><td class="adres">1–10</td><td><span class="puntje" style="background:var(--kleur-accent)"></span>Wash side 1</td><td class="mono">samples/generic-wash-rgbw</td><td>Basic</td><td class="getal">10</td></tr><tr><td class="adres">11–20</td><td><span class="puntje" style="background:var(--kleur-vlek)"></span>Wash side 2</td><td class="mono">samples/generic-wash-rgbw</td><td>Basic</td><td class="getal">10</td></tr><tr><td class="adres">21–30</td><td><span class="puntje" style="background:var(--kleur-accent-diep)"></span>Wash side 3</td><td class="mono">samples/generic-wash-rgbw</td><td>Basic</td><td class="getal">10</td></tr><tr><td class="adres">31–40</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 65%, var(--kleur-inkt))"></span>Wash side 4</td><td class="mono">samples/generic-wash-rgbw</td><td>Basic</td><td class="getal">10</td></tr><tr><td class="adres">41–41</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-accent) 55%, var(--kleur-inkt))"></span>Strobe 1</td><td class="mono">samples/generic-strobe</td><td>1-channel</td><td class="getal">1</td></tr><tr><td class="adres">42–42</td><td><span class="puntje" style="background:color-mix(in srgb, var(--kleur-vlek) 45%, var(--kleur-papier))"></span>Strobe 2</td><td class="mono">samples/generic-strobe</td><td>1-channel</td><td class="getal">1</td></tr><tr><td class="adres">43–44</td><td><span class="puntje" style="background:var(--kleur-accent)"></span>Hazer 1</td><td class="mono">samples/generic-hazer</td><td>2-channel</td><td class="getal">2</td></tr></tbody></table></div></section>
+  </div>
+</main>
+
+<footer class="voet">
+  <div class="omhulsel" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--ruimte-s);width:min(100% - 2*var(--ruimte-m),var(--breedte-max))">
+    <span>Generated by <b>showtools</b> · dashboard/render.py</span>
+    <span>DMX universe = 512 channels</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var knop=document.getElementById('thema');
+  if(!knop)return;
+  function huidig(){var t=document.documentElement.getAttribute('data-thema');
+    if(t)return t;
+    return matchMedia('(prefers-color-scheme:dark)').matches?'donker':'licht';}
+  function zet(t){document.documentElement.setAttribute('data-thema',t);
+    knop.textContent=t==='donker'?'○ light':'● dark';
+    try{localStorage.setItem('showops-thema',t);}catch(e){}}
+  var opgeslagen;try{opgeslagen=localStorage.getItem('showops-thema');}catch(e){}
+  if(opgeslagen)zet(opgeslagen);else knop.textContent=huidig()==='donker'?'○ light':'● dark';
+  knop.addEventListener('click',function(){zet(huidig()==='donker'?'licht':'donker');});
+})();
+</script>
+</body>
+</html>

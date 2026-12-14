@@ -1,0 +1,14 @@
+{
+  "name": "Generic Strobe 1500",
+  "categories": ["Strobe"],
+  "comment": "Example fixture (not a real product)",
+  "physical": {
+    "dimensions": [425, 240, 160],
+    "weight": 6.8,
+    "power": 1500
+  },
+  "modes": [
+    { "name": "1-channel", "shortName": "1ch", "channels": ["Flash Rate"] },
+    { "name": "3-channel", "shortName": "3ch", "channels": ["Dimmer", "Flash Rate", "Flash Duration"] }
+  ]
+}

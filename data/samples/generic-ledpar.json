@@ -1,0 +1,15 @@
+{
+  "name": "Generic LED PAR RGBW 18x8",
+  "categories": ["Color Changer", "PAR"],
+  "comment": "Example fixture (not a real product)",
+  "physical": {
+    "dimensions": [250, 280, 130],
+    "weight": 3.2,
+    "power": 110,
+    "lens": { "degreesMinMax": [25, 25] }
+  },
+  "modes": [
+    { "name": "4-channel", "shortName": "4ch", "channels": ["Red", "Green", "Blue", "White"] },
+    { "name": "8-channel", "shortName": "8ch", "channels": ["Dimmer", "Red", "Green", "Blue", "White", "Strobe", "Color Macro", "Program"] }
+  ]
+}

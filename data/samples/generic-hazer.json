@@ -1,0 +1,13 @@
+{
+  "name": "Generic Hazer DMX",
+  "categories": ["Effect", "Smoke"],
+  "comment": "Example fixture (not a real product)",
+  "physical": {
+    "dimensions": [560, 250, 300],
+    "weight": 11.0,
+    "power": 900
+  },
+  "modes": [
+    { "name": "2-channel", "shortName": "2ch", "channels": ["Haze Output", "Fan Speed"] }
+  ]
+}

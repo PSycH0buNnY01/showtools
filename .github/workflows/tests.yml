@@ -1,0 +1,45 @@
+# Unit tests on Linux, macOS and Windows. Windows is in the matrix on purpose: a cp1252 encoding
+# regression (tests/test_cp1252_regression.py) only showed up there. Linux runs every supported
+# Python version; macOS and Windows run the oldest and the newest. Read-only: no secrets, no write
+# permissions, no artifacts. The only expressions used are matrix values and github.ref.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unittest:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          # setup-python has no Python 3.9 build for the Ubuntu image behind ubuntu-latest
+          - {os: ubuntu-24.04, python: "3.9"}
+          - {os: macos-latest, python: "3.9"}
+          - {os: macos-latest, python: "3.14"}
+          - {os: windows-latest, python: "3.9"}
+          - {os: windows-latest, python: "3.14"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: unittest
+        run: python -m unittest discover -s tests -v

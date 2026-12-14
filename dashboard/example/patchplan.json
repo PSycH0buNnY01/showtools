@@ -1,0 +1,142 @@
+{
+  "name": "Hall A — Friday show",
+  "universes": {
+    "1": [
+      {
+        "label": "LEDpar stage 1",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 1,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 2",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 9,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 3",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 17,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 4",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 25,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 5",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 33,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 6",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 41,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 7",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 49,
+        "footprint": 8
+      },
+      {
+        "label": "LEDpar stage 8",
+        "fixture": "samples/generic-ledpar",
+        "mode": "8-channel",
+        "address": 57,
+        "footprint": 8
+      },
+      {
+        "label": "Moving head 1",
+        "fixture": "samples/generic-spot",
+        "mode": "16-channel",
+        "address": 65,
+        "footprint": 16
+      },
+      {
+        "label": "Moving head 2",
+        "fixture": "samples/generic-spot",
+        "mode": "16-channel",
+        "address": 81,
+        "footprint": 16
+      },
+      {
+        "label": "Moving head 3",
+        "fixture": "samples/generic-spot",
+        "mode": "16-channel",
+        "address": 97,
+        "footprint": 16
+      },
+      {
+        "label": "Moving head 4",
+        "fixture": "samples/generic-spot",
+        "mode": "16-channel",
+        "address": 113,
+        "footprint": 16
+      }
+    ],
+    "2": [
+      {
+        "label": "Wash side 1",
+        "fixture": "samples/generic-wash-rgbw",
+        "mode": "Basic",
+        "address": 1,
+        "footprint": 10
+      },
+      {
+        "label": "Wash side 2",
+        "fixture": "samples/generic-wash-rgbw",
+        "mode": "Basic",
+        "address": 11,
+        "footprint": 10
+      },
+      {
+        "label": "Wash side 3",
+        "fixture": "samples/generic-wash-rgbw",
+        "mode": "Basic",
+        "address": 21,
+        "footprint": 10
+      },
+      {
+        "label": "Wash side 4",
+        "fixture": "samples/generic-wash-rgbw",
+        "mode": "Basic",
+        "address": 31,
+        "footprint": 10
+      },
+      {
+        "label": "Strobe 1",
+        "fixture": "samples/generic-strobe",
+        "mode": "1-channel",
+        "address": 41,
+        "footprint": 1
+      },
+      {
+        "label": "Strobe 2",
+        "fixture": "samples/generic-strobe",
+        "mode": "1-channel",
+        "address": 42,
+        "footprint": 1
+      },
+      {
+        "label": "Hazer 1",
+        "fixture": "samples/generic-hazer",
+        "mode": "2-channel",
+        "address": 43,
+        "footprint": 2
+      }
+    ]
+  }
+}

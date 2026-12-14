@@ -1,0 +1,13 @@
+{
+  "name": "Generic Dimmer Pack 6ch",
+  "categories": ["Dimmer"],
+  "comment": "Example fixture (not a real product)",
+  "physical": {
+    "dimensions": [483, 132, 300],
+    "weight": 7.5,
+    "power": 13800
+  },
+  "modes": [
+    { "name": "6-channel", "shortName": "6ch", "channels": ["Channel 1", "Channel 2", "Channel 3", "Channel 4", "Channel 5", "Channel 6"] }
+  ]
+}

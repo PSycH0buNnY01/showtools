@@ -1,0 +1,23 @@
+{
+  "name": "Generic LED Wash RGBW 19x15",
+  "categories": ["Moving Head", "Wash", "Color Changer"],
+  "comment": "Example fixture (not a real product)",
+  "physical": {
+    "dimensions": [300, 400, 220],
+    "weight": 8.9,
+    "power": 320,
+    "lens": { "degreesMinMax": [7, 50] }
+  },
+  "modes": [
+    {
+      "name": "Basic",
+      "shortName": "basic",
+      "channels": ["Pan", "Tilt", "Dimmer", "Red", "Green", "Blue", "White", "Zoom", "Strobe", "Program"]
+    },
+    {
+      "name": "Extended",
+      "shortName": "ext",
+      "channels": ["Pan", "Pan fine", "Tilt", "Tilt fine", "Dimmer", "Dimmer fine", "Red", "Red fine", "Green", "Green fine", "Blue", "Blue fine", "White", "White fine", "Color Temperature", "Color Macro", "Zoom", "Zoom fine", "Strobe", "Pan/Tilt Speed", "Program", "Control / Reset"]
+    }
+  ]
+}

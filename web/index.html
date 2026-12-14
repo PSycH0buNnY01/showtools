@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Local fixture finder and DMX patch planner on data from the Open Fixture Library.">
+<title>showtools — fixture finder and patch planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235aa9e6'/%3E%3C/svg%3E">
+<style>
+  /* Typeschaal in vier stappen van ×1,25: klein 12 (gedimde meta, tags), basis 15,
+     sectiekop 19, paginatitel 24. Hiërarchie komt uit die stappen plus gewicht en kleur. */
+  :root { --bg:#111418; --card:#1a1f26; --line:#2a313b; --text:#e8ebef; --dim:#9aa4b0; --acc:#5aa9e6;
+          --ok:#7cc490; --fout:#e88;
+          --t-klein:12px; --t-basis:15px; --t-kop:19px; --t-titel:24px; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:var(--t-basis)/1.5 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 24px 0; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 2px; font-size:var(--t-titel); font-weight:700; }
+  h1 small { color:var(--dim); font-weight:400; font-size:var(--t-basis); }
+  h2 { font-size:var(--t-kop); font-weight:600; margin:18px 0 4px; }
+  dialog h2 { font-size:var(--t-titel); }
+  dialog h3 { font-size:var(--t-kop); font-weight:600; }
+  .tabs { display:flex; gap:4px; margin-top:12px; }
+  .tabs button { background:none; border:none; border-bottom:2px solid transparent; color:var(--dim);
+                 padding:8px 12px; font:inherit; cursor:pointer; }
+  .tabs button[aria-selected="true"] { color:var(--text); border-bottom-color:var(--acc); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; padding:14px 24px; align-items:center; }
+  input, select { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; }
+  input[type=text] { flex:1; min-width:220px; }
+  input[type=number] { width:110px; }
+  input.klein { width:76px; padding:4px 8px; }
+  button.knop, a.knop { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px;
+                        padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+  button.knop:hover, a.knop:hover { border-color:var(--acc); }
+  button.knop.primair { border-color:var(--acc); color:var(--acc); }
+  .export { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .export[hidden] { display:none; }
+  .export .uitleg { color:var(--dim); font-size:var(--t-klein); }
+  button.mini { background:none; border:1px solid var(--line); border-radius:6px; color:var(--text);
+                padding:3px 8px; font:inherit; font-size:var(--t-klein); cursor:pointer; }
+  button.mini:hover { border-color:var(--acc); }
+  main { padding:8px 24px 40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; position:relative; }
+  .card:hover { border-color:var(--acc); }
+  .card h3 { margin:0; font-size:var(--t-basis); font-weight:600; padding-right:72px; }
+  /* De naam is een echte knop: met Tab te bereiken, Enter of spatie opent de details. */
+  .card .kaartnaam { background:none; border:0; padding:0; margin:0; color:inherit; font:inherit;
+                     text-align:left; cursor:pointer; }
+  .card .kaartnaam:focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px; }
+  .card .plus { position:absolute; top:12px; right:12px; }
+  .mfr { color:var(--dim); font-size:var(--t-klein); }
+  .meta { display:flex; gap:14px; margin-top:8px; color:var(--dim); font-size:var(--t-klein); flex-wrap:wrap; }
+  .tags { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .tag { font-size:var(--t-klein); color:var(--acc); border:1px solid var(--acc); border-radius:999px; padding:1px 8px; }
+  #count, .melding { padding:0 24px; color:var(--dim); font-size:var(--t-klein); }
+  #plan_inhoud { padding:0 24px 40px; }
+  dialog { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:14px; max-width:640px; width:92vw; padding:20px 24px; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  dialog label { display:block; margin:10px 0 4px; color:var(--dim); font-size:var(--t-klein); }
+  fieldset.xyz { border:none; padding:0; margin:10px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  fieldset.xyz legend { padding:0; margin-bottom:4px; color:var(--dim); font-size:var(--t-klein); }
+  fieldset.xyz input { width:96px; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:var(--t-basis); }
+  td, th { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--dim); font-weight:600; font-size:var(--t-klein); }
+  td.acties { white-space:nowrap; }
+  .tabelvak { overflow-x:auto; }  /* brede plantabel scrolt zelf; de pagina niet */
+  .close { float:right; background:none; border:none; color:var(--dim); font-size:var(--t-kop); cursor:pointer; }
+  .pager { display:flex; gap:10px; align-items:center; justify-content:center; padding:0 24px 40px; color:var(--dim); font-size:var(--t-klein); }
+  .pager button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  .pager button:disabled { opacity:.4; cursor:default; }
+  .pager[hidden], section[hidden] { display:none; }
+  .fout { color:var(--fout); }
+  .ok { color:var(--ok); }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--card); border:1px solid var(--line);
+           border-radius:10px; padding:10px 16px; max-width:90vw; display:none; }
+  #toast.zichtbaar { display:block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>showtools <small>fixture finder and patch planner on Open Fixture Library data</small></h1>
+  <nav class="tabs" role="tablist" aria-label="view">
+    <button type="button" role="tab" id="tab-zoeken" aria-selected="true" aria-controls="paneel-zoeken">Search</button>
+    <button type="button" role="tab" id="tab-patch" aria-selected="false" aria-controls="paneel-patch">Patch <span id="tab-plan" class="mfr"></span></button>
+  </nav>
+</header>
+
+<section id="paneel-zoeken" role="tabpanel" aria-labelledby="tab-zoeken">
+  <div class="filters" id="zoekfilters">
+    <input type="text" id="q" placeholder="search by name, manufacturer or category…">
+    <input type="number" id="max_weight" placeholder="max kg" step="0.5">
+    <input type="number" id="max_power" placeholder="max W">
+    <input type="number" id="max_channels" placeholder="max channels">
+    <input type="number" id="max_beam" placeholder="beam ≤ °" title="can go at least this narrow: smallest beam angle ≤ this value">
+    <input type="number" id="min_beam" placeholder="beam ≥ °" title="can go at least this wide: largest beam angle ≥ this value">
+  </div>
+  <p id="count"></p>
+  <main id="results"></main>
+  <nav class="pager" id="pager" hidden>
+    <button id="vorige" type="button">← previous</button>
+    <span id="pagina"></span>
+    <button id="volgende" type="button">next →</button>
+  </nav>
+</section>
+
+<section id="paneel-patch" role="tabpanel" aria-labelledby="tab-patch" hidden>
+  <div class="filters">
+    <select id="plan" aria-label="patch plan"><option value="">— choose a plan —</option></select>
+    <input type="text" id="nieuw_plan" placeholder="name of the new plan" maxlength="60">
+    <button type="button" class="knop" id="maak_plan">New plan</button>
+    <span id="export" class="export" hidden>
+      <span class="uitleg">export:</span>
+      <a id="csv" class="knop" href="#" title="the plan as CSV">CSV</a>
+      <a class="knop" data-tafel="mvr" href="#" title="MVR 1.6, for grandMA3: Partial Show Read → MVR">MVR</a>
+      <a class="knop" data-tafel="ma2" href="#" title="patch sheet with an Assign Dmx line per fixture">grandMA2</a>
+      <a class="knop" data-tafel="hog" href="#" title="patch sheet with a Fixture @ line per fixture">Hog</a>
+    </span>
+  </div>
+  <p class="melding" id="plan_melding">Choose or create a plan; add fixtures with "+ patch" under Search.</p>
+  <div id="plan_inhoud"></div>
+</section>
+
+<dialog id="detail"></dialog>
+<dialog id="toevoegen"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+// Alles uit de dataset en de plannen gaat als tekst het scherm op, nooit als HTML: een
+// fixture-bestand is gedownloade data.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const PER_PAGE = 60;
+let timer, pagina = 1;
+// Alleen het antwoord op het laatste verzoek tekenen: antwoorden kunnen in een andere
+// volgorde terugkomen, en dan stond er een uitkomst die niet bij de invoer hoorde. Voor de
+// vensters geldt hetzelfde: een traag antwoord voor een eerder aangeklikte fixture mag het
+// venster van de nieuwere niet overschrijven (gemeten in tools/verificatie/ui_toets.py).
+let laatsteZoek = 0, laatsteThrow = 0, laatstePlan = 0, laatsteDetail = 0, laatsteToevoeg = 0;
+
+// Het gekozen plan onthouden is alleen gemak voor deze browser; het plan zelf staat op schijf.
+let actiefPlan = null;
+try { actiefPlan = localStorage.getItem("showtools.plan"); } catch (e) { actiefPlan = null; }
+function onthoudPlan(naam) {
+  actiefPlan = naam || null;
+  try { naam ? localStorage.setItem("showtools.plan", naam) : localStorage.removeItem("showtools.plan"); } catch (e) {}
+  $("#tab-plan").textContent = actiefPlan ? `· ${actiefPlan}` : "";
+}
+
+async function post(pad, body) {
+  const res = await fetch(pad, {method: "POST", headers: {"Content-Type": "application/json"},
+                                body: JSON.stringify(body)});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+// Drie velden x, y, z (meter): alle drie leeg is "geen", alle drie gevuld is [x, y, z], half is een fout.
+function xyz(ix, iy, iz, wat) {
+  const ruw = [ix, iy, iz].map(id => $(id).value.trim());
+  if (ruw.every(v => v === "")) return null;
+  if (ruw.some(v => v === "")) throw new Error(`${wat}: fill in all three of x, y and z (meters), or leave all three empty`);
+  return ruw.map(Number);
+}
+
+// Een positie zoals de rest van het scherm getallen toont (en-US, decimaalpunt); " · " ertussen, want de komma
+// scheidt al duizendtallen.
+const meter = p => p.map(x => x.toLocaleString("en-US", {maximumFractionDigits: 3})).join(" · ") + " m";
+
+let toastTimer;
+function toast(tekst, soort = "ok") {
+  const el = $("#toast");
+  el.className = "zichtbaar " + soort;
+  el.textContent = tekst;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = ""; }, 4000);
+}
+
+function toonTab(welke) {
+  for (const naam of ["zoeken", "patch"]) {
+    const aan = naam === welke;
+    $(`#tab-${naam}`).setAttribute("aria-selected", aan);
+    $(`#paneel-${naam}`).hidden = !aan;
+  }
+  if (welke === "patch") { laadPlannen(); }
+}
+
+// ── Zoeken ─────────────────────────────────────────────────────────────────
+async function load(nieuwePagina = 1) {
+  const mijn = ++laatsteZoek;
+  const p = new URLSearchParams({page: nieuwePagina, per_page: PER_PAGE});
+  for (const id of ["q","max_weight","max_power","max_channels","max_beam","min_beam"]) {
+    const v = $("#"+id).value.trim();
+    if (v) p.set(id, v);
+  }
+  const res = await fetch("/api/fixtures?" + p.toString());
+  const body = await res.json();
+  if (mijn !== laatsteZoek) return;
+  if (!res.ok) {
+    $("#count").innerHTML = `<span class="fout">${esc(body.error)}</span>`;
+    $("#results").innerHTML = "";
+    $("#pager").hidden = true;
+    return;
+  }
+  pagina = body.page;
+  $("#count").textContent = body.total + " fixture(s)"
+    + (body.pages > 1 ? ` — page ${body.page} of ${body.pages}` : "");
+  $("#results").innerHTML = body.items.map(f => `
+    <div class="card" data-key="${esc(f.key)}">
+      <button type="button" class="mini plus" data-plus="${esc(f.key)}" aria-label="add ${esc(f.name)} to the patch">+ patch</button>
+      <div class="mfr">${esc(f.manufacturer)}</div>
+      <h3><button type="button" class="kaartnaam" data-detail="${esc(f.key)}">${esc(f.name)}</button></h3>
+      <div class="meta">
+        <span>${esc(f.weight_kg ?? "?")} kg</span>
+        <span>${esc(f.power_w ?? "?")} W</span>
+        <span>${f.beam_degrees ? "beam " + (f.beam_degrees[0] === f.beam_degrees[1] ? "" : esc(f.beam_degrees[0]) + "–") + esc(f.beam_degrees[1]) + "°" : ""}</span>
+      </div>
+      <div class="tags">
+        ${f.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}
+        ${f.modes.map(m => `<span class="tag">${esc(m.shortName)}: ${esc(m.footprint)}ch</span>`).join("")}
+      </div>
+    </div>`).join("");
+  $("#pager").hidden = body.pages <= 1;
+  $("#pagina").textContent = `page ${body.page} of ${body.pages}`;
+  $("#vorige").disabled = body.page <= 1;
+  $("#volgende").disabled = body.page >= body.pages;
+}
+
+$("#results").addEventListener("click", e => {
+  const plus = e.target.closest("[data-plus]");
+  if (plus) { e.stopPropagation(); toevoegDialoog(plus.dataset.plus); return; }
+  const kaart = e.target.closest(".card");
+  if (kaart) detail(kaart.dataset.key);
+});
+
+async function detail(key) {
+  const mijn = ++laatsteDetail;
+  ++laatsteThrow;  // een throw die nog onderweg is, hoort bij het vorige venster
+  const res = await fetch("/api/fixture?key=" + encodeURIComponent(key));
+  const f = await res.json();
+  if (mijn !== laatsteDetail) return;
+  const sluit = `<button class="close" onclick="this.closest('dialog').close()" aria-label="close">✕</button>`;
+  if (!res.ok) {
+    const lijst = (f.candidates || []).map(k => `<li>${esc(k.key)} — ${esc(k.name)}</li>`).join("");
+    $("#detail").innerHTML = `${sluit}<p class="fout">${esc(f.error)}</p>${lijst ? `<ul>${lijst}</ul>` : ""}`;
+    $("#detail").showModal();
+    return;
+  }
+  const throwBlok = f.beam_degrees ? `
+    <h3 style="margin:16px 0 0">Throw</h3>
+    <div class="filters" style="padding:6px 0">
+      <label style="margin:0">distance <input type="number" id="throw_afstand" value="10" min="0.1" step="0.5"> m</label>
+    </div>
+    <div id="throw_uitkomst"></div>` : "";
+  $("#detail").innerHTML = `
+    ${sluit}
+    <div class="mfr">${esc(f.manufacturer)}</div>
+    <h2 style="margin:2px 0 4px">${esc(f.name)}</h2>
+    <div class="meta"><span>${esc(f.weight_kg ?? "?")} kg</span><span>${esc(f.power_w ?? "?")} W</span></div>
+    <p><button type="button" class="knop primair" id="detail_plus">+ add to the patch</button></p>
+    ${throwBlok}
+    ${f.modes.map(m => `
+      <h3 style="margin:16px 0 0">${esc(m.name)} — ${m.channels.length} channels</h3>
+      <table><tr><th>#</th><th>channel</th></tr>
+        ${m.channels.map((c,i) => `<tr><td>${i+1}</td><td>${esc(c)}</td></tr>`).join("")}
+      </table>`).join("")}`;
+  $("#detail").showModal();
+  $("#detail_plus").addEventListener("click", () => { $("#detail").close(); toevoegDialoog(f.key); });
+  if (f.beam_degrees) {
+    $("#throw_afstand").addEventListener("input", () => throwRekenen(f.key));
+    throwRekenen(f.key);
+  }
+}
+
+async function throwRekenen(key) {
+  const mijn = ++laatsteThrow;
+  const afstand = $("#throw_afstand").value.trim();
+  const res = await fetch(`/api/throw?key=${encodeURIComponent(key)}&distance=${encodeURIComponent(afstand)}`);
+  const t = await res.json();
+  const uit = $("#throw_uitkomst");
+  if (mijn !== laatsteThrow || !uit) return;
+  if (!res.ok) {
+    uit.innerHTML = `<p class="fout">${esc(t.error)}</p>`;
+    return;
+  }
+  // Alles in en-US: decimaalpunt en komma voor duizendtallen, zodat 0.35 m en 167,196 lux
+  // niet door elkaar te lezen zijn. In de tabel staan alleen getallen die de server berekent
+  // (lib/photometry.py weigert een hoek of afstand die geen getal is); tekst gaat door esc().
+  const nl = (x, d) => x.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+  const lux = r => r.lux == null ? "?" : nl(r.lux, 0);
+  uit.innerHTML = `
+    <table><tr><th>angle</th><th>diameter</th><th>area</th><th>lux (estimate)</th></tr>
+      ${t.rows.map(r => `<tr><td>${nl(r.angle, 0)}°</td><td>${nl(r.diameter_m, 2)} m</td>
+        <td>${nl(r.area_m2, 1)} m²</td><td>${lux(r)}</td></tr>`).join("")}
+    </table>
+    <p class="mfr">${t.lux_reason ? esc(t.lux_reason)
+      : `${esc(t.lumen)} lm (${esc(t.lumen_source)}); estimate for an even beam, not a measurement`}</p>`;
+}
+
+// ── Patch ──────────────────────────────────────────────────────────────────
+async function toevoegDialoog(key) {
+  if (!actiefPlan) {
+    toast("Choose or create a plan first in the Patch tab.", "fout");
+    toonTab("patch");
+    return;
+  }
+  const mijn = ++laatsteToevoeg;
+  const res = await fetch("/api/fixture?key=" + encodeURIComponent(key));
+  const f = await res.json();
+  if (mijn !== laatsteToevoeg) return;
+  if (!res.ok) { toast(f.error, "fout"); return; }
+  const d = $("#toevoegen");
+  d.innerHTML = `
+    <button class="close" onclick="this.closest('dialog').close()" aria-label="close">✕</button>
+    <div class="mfr">add to ${esc(actiefPlan)}</div>
+    <h2 style="margin:2px 0 4px">${esc(f.name)}</h2>
+    <form id="toevoeg_form" method="dialog">
+      <label for="tv_mode">mode</label>
+      <select id="tv_mode">${f.modes.map(m =>
+        `<option value="${esc(m.name)}">${esc(m.name)} — ${m.channels.length} channels</option>`).join("")}</select>
+      <label for="tv_count">count</label>
+      <input type="number" id="tv_count" value="1" min="1" max="512">
+      <label for="tv_universe">universe</label>
+      <input type="number" id="tv_universe" value="1" min="1">
+      <label for="tv_address">start address (empty = first free)</label>
+      <input type="number" id="tv_address" min="1" max="512">
+      <label for="tv_label">label (empty = name of the fixture)</label>
+      <input type="text" id="tv_label" maxlength="60">
+      <fieldset class="xyz">
+        <legend>position in meters (optional, for the MVR; z is the height)</legend>
+        <input type="number" step="any" id="tv_x" aria-label="x in meters" placeholder="x">
+        <input type="number" step="any" id="tv_y" aria-label="y in meters" placeholder="y">
+        <input type="number" step="any" id="tv_z" aria-label="z (height) in meters" placeholder="z">
+      </fieldset>
+      <fieldset class="xyz">
+        <legend>step between fixtures in meters (with a count &gt; 1)</legend>
+        <input type="number" step="any" id="tv_dx" aria-label="step x in meters" placeholder="dx">
+        <input type="number" step="any" id="tv_dy" aria-label="step y in meters" placeholder="dy">
+        <input type="number" step="any" id="tv_dz" aria-label="step z in meters" placeholder="dz">
+      </fieldset>
+      <p id="tv_fout" class="fout"></p>
+      <p><button type="submit" class="knop primair">Add</button></p>
+    </form>`;
+  d.showModal();
+  $("#toevoeg_form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const getal = id => $(id).value.trim() === "" ? null : Number($(id).value);
+    try {
+      // Een leeg veld werd stil 1: wie het aantal wiste, kreeg één fixture in universe 1.
+      const aantal = getal("#tv_count"), universe = getal("#tv_universe");
+      if (aantal === null) throw new Error("fill in the count");
+      if (universe === null) throw new Error("fill in the universe");
+      const positie = xyz("#tv_x", "#tv_y", "#tv_z", "position");
+      const stap = xyz("#tv_dx", "#tv_dy", "#tv_dz", "step");
+      if (stap && !positie) throw new Error("a step without a position: fill in the position too");
+      const uit = await post("/api/plan/add", {
+        name: actiefPlan, fixture: f.key, mode: $("#tv_mode").value,
+        count: aantal, universe,
+        address: getal("#tv_address"), label: $("#tv_label").value.trim() || null,
+        position: positie, step: stap,
+      });
+      d.close();
+      const eerste = uit.added[0], laatste = uit.added[uit.added.length - 1];
+      toast(`${uit.added.length}× ${f.name} patched in ${actiefPlan}: address ${eerste.address}–${laatste.address + laatste.footprint - 1}`);
+    } catch (fout) {
+      $("#tv_fout").textContent = fout.message;
+    }
+  });
+}
+
+async function laadPlannen() {
+  const res = await fetch("/api/plans");
+  const lijst = await res.json();
+  if (!res.ok) { $("#plan_melding").innerHTML = `<span class="fout">${esc(lijst.error)}</span>`; return; }
+  if (actiefPlan && !lijst.some(p => p.name === actiefPlan)) onthoudPlan(null);
+  $("#plan").innerHTML = `<option value="">— choose a plan —</option>` + lijst.map(p =>
+    `<option value="${esc(p.name)}"${p.name === actiefPlan ? " selected" : ""}>${esc(p.name)} (${p.fixtures} fixtures)</option>`).join("");
+  toonPlan();
+}
+
+async function toonPlan() {
+  const mijn = ++laatstePlan;
+  $("#export").hidden = !actiefPlan;
+  if (!actiefPlan) { $("#plan_inhoud").innerHTML = ""; return; }
+  const naamUrl = encodeURIComponent(actiefPlan);
+  $("#csv").href = "/api/plan.csv?name=" + naamUrl;
+  $("#csv").setAttribute("download", actiefPlan + ".csv");
+  for (const a of document.querySelectorAll("#export [data-tafel]")) {
+    const tafel = a.dataset.tafel;
+    a.href = `/api/plan.export?name=${naamUrl}&console=${tafel}`;
+    a.setAttribute("download", tafel === "mvr" ? actiefPlan + ".mvr" : `${actiefPlan}-${tafel}.csv`);
+  }
+  const res = await fetch("/api/plan?name=" + encodeURIComponent(actiefPlan));
+  const plan = await res.json();
+  if (mijn !== laatstePlan) return;
+  if (!res.ok) { $("#plan_inhoud").innerHTML = `<p class="fout">${esc(plan.error)}</p>`; return; }
+  if (!plan.universes.length) {
+    $("#plan_melding").textContent = `${actiefPlan} is still empty: add fixtures with "+ patch" under Search.`;
+    $("#plan_inhoud").innerHTML = "";
+    return;
+  }
+  $("#plan_melding").textContent = "Move with a new address and/or universe; an overlap is refused." +
+    (plan.ofl_gdtf ? ` MVR export: ${plan.ofl_gdtf} fixture(s) from OFL get a GDTF that showtools makes from the`
+                     + " OFL data, so grandMA3 patches them right away on import." : "");
+  const meldingen = (plan.warnings || []).map(m => `<p class="fout">MVR export: ${esc(m)}</p>`).join("");
+  $("#plan_inhoud").innerHTML = meldingen + plan.universes.map(u => `
+    <h2>Universe ${u.universe} <span class="mfr">${u.entries.length} fixtures, ${u.used}/512 channels</span></h2>
+    ${u.overlaps.map(([a, b]) => `<p class="fout">overlap: ${esc(a)} ↔ ${esc(b)}</p>`).join("")}
+    <div class="tabelvak"><table>
+      <tr><th>address</th><th>label</th><th>fixture</th><th>mode</th><th>channels</th><th>move to (address · universe)</th>
+          <th>position (x · y · z)</th><th>remove</th></tr>
+      ${u.entries.map(e => `
+        <tr data-universe="${u.universe}" data-address="${e.address}">
+          <td>${e.address}–${e.end}</td><td>${esc(e.label)}</td><td>${esc(e.fixture)}</td>
+          <td>${esc(e.mode)}</td><td>${e.footprint}</td>
+          <td class="acties">
+            <input class="klein" type="number" min="1" max="512" value="${e.address}" aria-label="new start address for ${esc(e.label)}">
+            <input class="klein" type="number" min="1" value="${u.universe}" aria-label="universe for ${esc(e.label)}">
+            <button type="button" class="mini" data-actie="verplaats">move</button>
+          </td>
+          <td class="acties">${Array.isArray(e.position)
+            ? `<span title="${e.orientation ? "rotated (orientation from the MVR)" : "not rotated"}">${esc(meter(e.position))}${e.orientation ? " ↻" : ""}</span>
+               <button type="button" class="mini" data-actie="positie" aria-label="change the position of ${esc(e.label)}">change</button>
+               <button type="button" class="mini" data-actie="wis-positie" aria-label="clear the position of ${esc(e.label)}">clear</button>`
+            : `<button type="button" class="mini" data-actie="positie" aria-label="set the position of ${esc(e.label)}">+ position</button>`}
+          </td>
+          <td><button type="button" class="mini" data-actie="verwijder" aria-label="remove ${esc(e.label)}">✕</button></td>
+        </tr>`).join("")}
+    </table></div>`).join("");
+}
+
+// Een positie zetten: een klein venster met x, y, z (meter), voorgevuld met wat er al staat.
+function positieDialoog(universe, address, label, huidig) {
+  const d = $("#toevoegen");
+  const v = i => huidig ? esc(String(huidig[i])) : "";
+  d.innerHTML = `
+    <button class="close" onclick="this.closest('dialog').close()" aria-label="close">✕</button>
+    <div class="mfr">${esc(actiefPlan)} · universe ${universe}, address ${address}</div>
+    <h2 style="margin:2px 0 4px">Position of ${esc(label)}</h2>
+    <form id="positie_form" method="dialog">
+      <fieldset class="xyz">
+        <legend>meters; z is the height. You choose the origin yourself (for example downstage center).</legend>
+        <input type="number" step="any" id="ps_x" aria-label="x in meters" placeholder="x" value="${v(0)}">
+        <input type="number" step="any" id="ps_y" aria-label="y in meters" placeholder="y" value="${v(1)}">
+        <input type="number" step="any" id="ps_z" aria-label="z (height) in meters" placeholder="z" value="${v(2)}">
+      </fieldset>
+      <p id="ps_fout" class="fout"></p>
+      <p><button type="submit" class="knop primair">Save</button></p>
+    </form>`;
+  d.showModal();
+  $("#positie_form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    try {
+      const positie = xyz("#ps_x", "#ps_y", "#ps_z", "position");
+      if (!positie) throw new Error("fill in x, y and z; to clear the position, use \"clear\" in the table");
+      await post("/api/plan/pos", {name: actiefPlan, universe, address, position: positie});
+      d.close();
+      toast(`${label}: ${meter(positie)}`);
+      laadPlannen();
+    } catch (fout) {
+      $("#ps_fout").textContent = fout.message;
+    }
+  });
+}
+
+$("#plan_inhoud").addEventListener("click", async e => {
+  const knop = e.target.closest("[data-actie]");
+  if (!knop) return;
+  const rij = knop.closest("tr");
+  const universe = Number(rij.dataset.universe), address = Number(rij.dataset.address);
+  const label = rij.children[1].textContent;
+  try {
+    if (knop.dataset.actie === "positie") {
+      const plan = await (await fetch("/api/plan?name=" + encodeURIComponent(actiefPlan))).json();
+      const regel = (plan.universes || []).flatMap(u => u.universe === universe ? u.entries : [])
+        .find(x => x.address === address);
+      positieDialoog(universe, address, label, regel && regel.position);
+      return;
+    }
+    if (knop.dataset.actie === "wis-positie") {
+      await post("/api/plan/pos", {name: actiefPlan, universe, address, position: null});
+      toast(`${label}: position cleared`);
+    } else if (knop.dataset.actie === "verwijder") {
+      if (!confirm(`Remove ${label} (universe ${universe}, address ${address}) from ${actiefPlan}?`)) return;
+      await post("/api/plan/remove", {name: actiefPlan, universe, address});
+      toast(`${label} removed`);
+    } else {
+      const [adres, uni] = rij.querySelectorAll("input");
+      if (!adres.value.trim() || !uni.value.trim()) {   // een leeg veld werd 0: "new_address must be at least 1, not 0"
+        toast("fill in the address and the universe to move to", "fout");
+        return;
+      }
+      await post("/api/plan/move", {name: actiefPlan, universe, address,
+                                    new_address: Number(adres.value), new_universe: Number(uni.value)});
+      toast(`moved to universe ${uni.value}, address ${adres.value}`);
+    }
+  } catch (fout) {
+    toast(fout.message, "fout");
+  }
+  laadPlannen();
+});
+
+$("#plan").addEventListener("change", () => { onthoudPlan($("#plan").value); toonPlan(); });
+$("#maak_plan").addEventListener("click", async () => {
+  const naam = $("#nieuw_plan").value.trim();
+  if (!naam) { toast("Give the plan a name.", "fout"); return; }
+  try {
+    await post("/api/plans", {name: naam});
+    $("#nieuw_plan").value = "";
+    onthoudPlan(naam);
+    toast(`plan ${naam} created`);
+    laadPlannen();
+  } catch (fout) {
+    toast(fout.message, "fout");
+  }
+});
+
+$("#tab-zoeken").addEventListener("click", () => toonTab("zoeken"));
+$("#tab-patch").addEventListener("click", () => toonTab("patch"));
+document.querySelectorAll("#zoekfilters input").forEach(el =>
+  el.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(1), 250); }));
+$("#vorige").addEventListener("click", () => { load(pagina - 1); window.scrollTo(0, 0); });
+$("#volgende").addEventListener("click", () => { load(pagina + 1); window.scrollTo(0, 0); });
+onthoudPlan(actiefPlan);
+load();
+</script>
+</body>
+</html>

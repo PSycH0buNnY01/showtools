@@ -1,0 +1,11 @@
+# gitleaks configuration. The default rules, with one exception: in the OFL test data (MIT, see
+# tests/ofl_fixtures/LICENSE) the field "fixtureKey" holds the name of a fixture, and the rule
+# generic-api-key takes that name for a key. Checked on 2026-10-07 and again on 2026-12-13.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "fixtureKey in OFL fixture files is the name of a fixture, not a secret"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''"fixtureKey"\s*:\s*"[a-z0-9-]+"''']

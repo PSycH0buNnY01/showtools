@@ -1,0 +1,38 @@
+# The downloaded OFL data set (showtools.py fetch): do not commit
+/data/ofl
+# Imported GDTF fixture types (showtools.py import gdtf / import mvr)
+/data/gdtf/
+/data/_ofl_clone/
+*.ofl
+download.ofl
+ofl.zip
+
+# Secrets and environment files
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# What a user makes in the clone: patch plans, exports and cue files in this directory (the README
+# works here), and the plans of the web UI (serve --plans, ./plans by default; ./plannen is the old
+# default directory)
+/*.json
+/*.mvr
+/*.csv
+/*.html
+/plans/
+/plannen/
+
+# Files from outside for tools/verificatie (haal-bronnen.sh); some have no license
+/.bronnen/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
